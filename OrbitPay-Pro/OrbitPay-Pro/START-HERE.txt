@@ -1,0 +1,40 @@
+ORBIT PAY PRO  /  Windows quick start
+
+1. Extract the ZIP into a NEW folder. Do not overwrite your older project.
+2. Start Docker Desktop. Wait for Engine running.
+3. In the folder with docker-compose.yml, double-click Start.cmd.
+   Keep the window open. The first build downloads dependencies.
+   No .ps1 script or change to Windows execution policy is required.
+4. Open http://localhost:8081 and click Explore Jyotiba's demo.
+   This demo has sample activity and one payment waiting for review.
+   If data is still loading, wait a moment and click Refresh.
+5. Open an InPrivate or Incognito window at http://localhost:8081.
+   Choose Admin. Open the generated .env file locally with Notepad.
+   Copy ONLY the value after ADMIN_PASSWORD= into the password field.
+   Open http://localhost:8025 and read the newest Orbit Pay Pro message
+   for admin. Enter its six digits within five minutes in the admin window.
+6. Open Reviews, click the held payment, read the risk breakdown and choose
+   Approve or Reject. Watch the customer's Activity update.
+7. Stop.cmd stops the containers and retains the MySQL data.
+
+The test inbox is local and shared. Use invented data. Never enter a real
+bank PIN or upload your .env file. All wallet funds are fictional.
+For your own account select Create account and use the same local inbox.
+
+Razorpay is OPTIONAL. To test merchant checkout, keep ADMIN_PASSWORD and
+append these two lines to .env with your private TEST values:
+
+RAZORPAY_KEY_ID=rzp_test_REPLACE_ME
+RAZORPAY_KEY_SECRET=REPLACE_ME
+
+Run Start.cmd again. From the customer dashboard click Test checkout.
+The original app on port 8080 has a separate database. Existing accounts,
+keys and balances do not automatically transfer to this project.
+
+If startup fails, open CMD in this directory and run
+docker compose ps
+docker compose logs --tail 40 app model
+
+If .env was not created, create it as plain text beside docker-compose.yml
+with ADMIN_PASSWORD= followed by your own random 20+ character demo password.
+Run docker compose up -d --build from CMD. For more, read README.md.
